@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fde4ea" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Para Ti · Sorpresa de Cumpleaños</title>
+
+  <!-- Google Fonts: Tipografía romántica, legible y pantalla LED -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Orbitron:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="is-locked">
+  <!-- Fondo soñador con bokeh pastel y destellos dorados -->
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="bokeh bokeh--1"></span>
+    <span class="bokeh bokeh--2"></span>
+    <span class="bokeh bokeh--3"></span>
+    <span class="bokeh bokeh--4"></span>
+    <span class="bokeh bokeh--5"></span>
+  </div>
+  <canvas id="sparklesCanvas" class="fx-canvas fx-canvas--sparkles" aria-hidden="true"></canvas>
+  <canvas id="confettiCanvas" class="fx-canvas fx-canvas--confetti" aria-hidden="true"></canvas>
+
+  <!-- =================================================================== -->
+  <!-- 1. PANTALLA DE BLOQUEO (CANDADO DE CORAZÓN + CRONÓMETRO LED)         -->
+  <!-- =================================================================== -->
+  <section id="lockScreen" class="lock-screen" aria-label="Pantalla de cuenta regresiva">
+    <div class="lock-card">
+      <p id="lockEyebrow" class="eyebrow-pill"></p>
+      <h1 id="lockTitle" class="lock-title"></h1>
+
+      <div class="padlock-stage">
+        <div class="padlock-aura" aria-hidden="true"></div>
+        <div id="unlockFlash" class="unlock-flash" aria-hidden="true"></div>
+
+        <button
+          id="padlockButton"
+          type="button"
+          class="padlock-wrapper"
+          aria-label="Candado de corazón con cuenta regresiva"
+        >
+          <img
+            id="padlockImg"
+            class="padlock-img"
+            src="./assets/candado-cerrado.png"
+            alt="Candado de corazón"
+            draggable="false"
+          />
+
+          <!-- Cronómetro digital LED posicionado sobre la pantalla del candado -->
+          <div id="timerDisplay" class="timer-display" aria-live="off">
+            <span id="timerGhost" class="timer-ghost" aria-hidden="true">88:88:88</span>
+            <span id="timerText" class="timer-text">00:00:00</span>
+          </div>
+        </button>
+
+        <!-- Mensaje coqueto temporal cuando toca antes de tiempo -->
+        <div id="teaseToast" class="tease-toast" role="status" aria-live="polite"></div>
+      </div>
+
+      <p id="lockPhrase" class="lock-phrase"></p>
+
+      <!-- Botón que aparece al desbloquearse (inicia audio y revela sorpresa) -->
+      <div id="unlockActionWrap" class="unlock-action-wrap" hidden>
+        <button id="openSurpriseBtn" type="button" class="cta-btn">
+          <span class="cta-btn__shine" aria-hidden="true"></span>
+          <span id="openSurpriseLabel" class="cta-btn__text">Toca para abrir tu sorpresa</span>
+          <span class="cta-btn__icon" aria-hidden="true">✨</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- 2. CONTENIDO DESBLOQUEADO (LA SORPRESA)                              -->
+  <!-- =================================================================== -->
+  <main id="surpriseContent" class="surprise-content" hidden>
+    <!-- Encabezado de bienvenida -->
+    <header class="hero">
+      <div class="hero__inner">
+        <p id="heroEyebrow" class="eyebrow-pill hero__anim hero__anim--1"></p>
+        <h1 class="hero__title hero__anim hero__anim--2">
+          <span id="heroPrefix" class="hero__prefix">Feliz Cumpleaños,</span>
+          <span id="heroName" class="hero__name">Mi Amor</span>
+        </h1>
+        <div class="ornament-divider hero__anim hero__anim--3" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+          <span></span>
+        </div>
+        <p id="heroSubtitle" class="hero__subtitle hero__anim hero__anim--4"></p>
+
+        <a href="#gallerySection" class="scroll-cue hero__anim hero__anim--5">
+          <span id="scrollCueText">Desliza despacito</span>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- Galería de recuerdos (Polaroids de fotos y videos) -->
+    <section id="gallerySection" class="section gallery-section" aria-labelledby="galleryTitle">
+      <div class="section__header reveal">
+        <h2 id="galleryTitle" class="section__title"></h2>
+        <p id="gallerySubtitle" class="section__subtitle"></p>
+      </div>
+
+      <div id="memoriesGrid" class="memories-grid"></div>
+    </section>
+
+    <!-- Carta final en sobre / papel carta elegante -->
+    <section id="letterSection" class="section letter-section" aria-labelledby="letterEnvelopeTitle">
+      <div class="letter-stage reveal">
+        <p id="letterEyebrow" class="eyebrow-pill"></p>
+
+        <!-- Sobre interactivo con sello de cera dorado -->
+        <div id="envelopeBox" class="envelope-box">
+          <div class="envelope" id="envelopeVisual">
+            <div class="envelope__back"></div>
+            <div class="envelope__paper-peek" aria-hidden="true">
+              <span class="envelope__peek-line"></span>
+              <span class="envelope__peek-line envelope__peek-line--short"></span>
+            </div>
+            <div class="envelope__front"></div>
+            <div class="envelope__flap"></div>
+
+            <button
+              id="openEnvelopeBtn"
+              type="button"
+              class="wax-seal"
+              aria-expanded="false"
+              aria-controls="letterPaper"
+            >
+              <span class="wax-seal__ring" aria-hidden="true"></span>
+              <svg class="wax-seal__heart" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+            </button>
+          </div>
+          <p id="letterEnvelopeTitle" class="envelope-hint"></p>
+        </div>
+
+        <!-- Papel carta desplegado -->
+        <article id="letterPaper" class="letter-paper" hidden>
+          <div class="letter-paper__crest" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </div>
+          <h2 id="letterSalutation" class="letter-paper__salutation"></h2>
+          <div id="letterBody" class="letter-paper__body"></div>
+          <div class="letter-paper__closing-wrap">
+            <p id="letterClosing" class="letter-paper__closing"></p>
+            <p id="letterSignature" class="letter-paper__signature"></p>
+            <p id="letterPostscript" class="letter-paper__postscript"></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p id="footerText"></p>
+    </footer>
+  </main>
+
+  <!-- =================================================================== -->
+  <!-- 3. LIGHTBOX PARA VER FOTOS EN PANTALLA COMPLETA                      -->
+  <!-- =================================================================== -->
+  <div
+    id="lightbox"
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Foto en pantalla completa"
+    hidden
+  >
+    <div class="lightbox__backdrop" data-lightbox-close></div>
+    <button
+      id="lightboxClose"
+      type="button"
+      class="lightbox__close"
+      aria-label="Cerrar foto"
+      data-lightbox-close
+    >
+      &times;
+    </button>
+
+    <button
+      id="lightboxPrev"
+      type="button"
+      class="lightbox__nav lightbox__nav--prev"
+      aria-label="Foto anterior"
+    >
+      &#10094;
+    </button>
+
+    <figure class="lightbox__figure">
+      <div id="lightboxMediaWrap" class="lightbox__media-wrap"></div>
+      <figcaption class="lightbox__caption">
+        <span id="lightboxDate" class="lightbox__date"></span>
+        <strong id="lightboxTitle" class="lightbox__title"></strong>
+        <p id="lightboxPhrase" class="lightbox__phrase"></p>
+      </figcaption>
+    </figure>
+
+    <button
+      id="lightboxNext"
+      type="button"
+      class="lightbox__nav lightbox__nav--next"
+      aria-label="Siguiente foto"
+    >
+      &#10095;
+    </button>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- 4. BOTÓN FLOTANTE DE MÚSICA + ELEMENTO AUDIO                         -->
+  <!-- =================================================================== -->
+  <button
+    id="musicToggle"
+    type="button"
+    class="music-fab"
+    aria-label="Reproducir o pausar música de fondo"
+    aria-pressed="false"
+    hidden
+  >
+    <span class="music-fab__bars" aria-hidden="true">
+      <i></i><i></i><i></i>
+    </span>
+    <svg class="music-fab__muted-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    </svg>
+  </button>
+
+  <audio id="bgMusic" loop preload="auto"></audio>
+
+  <!-- Scripts (primero tus datos, luego la lógica) -->
+  <script src="./datos.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
