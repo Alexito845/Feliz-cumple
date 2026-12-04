@@ -1,0 +1,10 @@
+Coloca aquí tus archivos principales:
+- candado-cerrado.png  (imagen del candado cerrado sin fondo)
+- candado-abierto.png  (imagen del candado abierto sin fondo)
+- musica.mp3           (tu canción romántica de fondo)
+
+Y dentro de las subcarpetas:
+- assets/fotos/        (tus fotos .jpg, .png o .webp)
+- assets/videos/       (tus videos .mp4)
+
+Luego actualiza los nombres y textos en el archivo datos.js.

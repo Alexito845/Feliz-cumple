@@ -1,0 +1,1 @@
+Coloca aquí tus fotos (por ejemplo: recuerdo-1.jpg, recuerdo-3.jpg) y enlázalas en datos.js.
