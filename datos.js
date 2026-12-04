@@ -44,12 +44,12 @@ window.CONFIG_REGALO = {
   },
 
   // -----------------------------------------------------------------------
-  // 3. ARCHIVOS MULTIMEDIA PRINCIPALES (en la carpeta ./assets/)
+  // 3. ARCHIVOS MULTIMEDIA PRINCIPALES (en la carpeta ./)
   // -----------------------------------------------------------------------
   archivos: {
-    candadoCerrado: "./assets/candado-cerrado.png",
-    candadoAbierto: "./assets/candado-abierto.png",
-    musicaFondo: "./assets/musica.mp3",
+    candadoCerrado: "./candado-cerrado.png",
+    candadoAbierto: "./candado-abierto.png",
+    musicaFondo: "./musica.mp3",
     // Volumen máximo de la música de fondo (de 0.0 a 1.0)
     volumenMusica: 0.45
   },
@@ -77,28 +77,28 @@ window.CONFIG_REGALO = {
   RECUERDOS: [
     {
       tipo: "foto",
-      ruta: "./assets/fotos/foto-01.jpg",
+      ruta: "./fotos/foto-01.jpg",
       fecha: "Nuestro comienzo",
       titulo: "De las primeras juntos",
       frase: "De nuestras primeras fotos así juntos."
     },
     {
       tipo: "foto",
-      ruta: "./assets/fotos/foto-02.jpg",
+      ruta: "./fotos/foto-02.jpg",
       fecha: "Cita especial",
       titulo: "Nuestra primera cena",
       frase: "Nuestra primera cena."
     },
     {
       tipo: "foto",
-      ruta: "./assets/fotos/foto-03.jpg",
+      ruta: "./fotos/foto-03.jpg",
       fecha: "Primeras visitas",
       titulo: "Yendo a verte",
       frase: "Primeras veces yendo a tu casa."
     },
     {
       tipo: "video",
-      ruta: "./assets/videos/video-01.mp4",
+      ruta: "./videos/video-01.mp4",
       poster: "",
       fecha: "El gran sí",
       titulo: "Cuando te pedí ser mi novia",
@@ -106,14 +106,14 @@ window.CONFIG_REGALO = {
     },
     {
       tipo: "foto",
-      ruta: "./assets/fotos/foto-04.jpg",
+      ruta: "./fotos/foto-04.jpg",
       fecha: "Tu esencia",
       titulo: "Esa mirada tan tuya",
       frase: "Siempre miras las cosas con amor, sigue así."
     },
     {
       tipo: "foto",
-      ruta: "./assets/fotos/foto-05.jpg",
+      ruta: "./fotos/foto-05.jpg",
       fecha: "Modo princesa",
       titulo: "La propia Rapunzel",
       frase:
@@ -121,7 +121,7 @@ window.CONFIG_REGALO = {
     },
     {
       tipo: "foto",
-      ruta: "./assets/fotos/foto-06.jpg",
+      ruta: "./fotos/foto-06.jpg",
       fecha: "Verdad absoluta",
       titulo: "La linda de la relación",
       frase:
@@ -129,35 +129,35 @@ window.CONFIG_REGALO = {
     },
     {
       tipo: "foto",
-      ruta: "./assets/fotos/foto-07.jpg",
+      ruta: "./fotos/foto-07.jpg",
       fecha: "Recuerdo gracioso",
       titulo: "Por ser muy respetuoso",
       frase: "Ay amor, ahí sí te quejabas porque yo fui muy respetuoso."
     },
     {
       tipo: "foto",
-      ruta: "./assets/fotos/foto-08.jpg",
+      ruta: "./fotos/foto-08.jpg",
       fecha: "Mamá orgullosa",
       titulo: "Tu consentida",
       frase: "Tú con tu hija que no pariste."
     },
     {
       tipo: "foto",
-      ruta: "./assets/fotos/foto-09.jpg",
+      ruta: "./fotos/foto-09.jpg",
       fecha: "Puro cariño",
       titulo: "Amor a golpes",
       frase: "Eso pegue y pegue y maltrate."
     },
     {
       tipo: "foto",
-      ruta: "./assets/fotos/foto-10.jpg",
+      ruta: "./fotos/foto-10.jpg",
       fecha: "Tu sello personal",
       titulo: "La del dedito",
       frase: "A cada rato saca ese dedo jajaja."
     },
     {
       tipo: "video",
-      ruta: "./assets/videos/video-02.mp4",
+      ruta: "./videos/video-02.mp4",
       poster: "",
       fecha: "Tus locuras",
       titulo: "En tu hábitat natural",
